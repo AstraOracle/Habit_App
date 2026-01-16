@@ -1,0 +1,140 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+* {
+  box-sizing: border-box;
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 20px 0 10px 0;
+  color: var(--ion-text-color);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  min-height: 300px;
+
+  ion-icon {
+    font-size: 80px;
+    color: var(--ion-color-medium);
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    font-size: 14px;
+  }
+}
+
+.habit-card {
+  margin: 10px 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  ion-card-header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  ion-card-content {
+    padding: 0 16px 16px 16px;
+  }
+
+  .habit-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .habit-description {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    margin: 8px 0;
+  }
+
+  .streak-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--ion-color-primary);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+
+    ion-icon {
+      margin-right: 4px;
+    }
+  }
+}
+
+.achievement-card {
+  margin: 10px 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  &.unlocked {
+    border: 2px solid var(--ion-color-success);
+  }
+
+  &.locked {
+    opacity: 0.6;
+  }
+
+  ion-card-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+
+    ion-icon {
+      font-size: 40px;
+      margin-right: 16px;
+    }
+  }
+
+  .achievement-info {
+    flex: 1;
+
+    h3 {
+      margin: 0 0 4px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ion-color-medium);
+    }
+  }
+}

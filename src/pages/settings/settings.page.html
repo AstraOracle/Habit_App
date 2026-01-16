@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="padding: 20px;">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Appearance</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-icon name="moon" slot="start"></ion-icon>
+          <ion-label>Dark Mode</ion-label>
+          <ion-toggle [checked]="darkMode" (ionChange)="toggleDarkMode($event)"></ion-toggle>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Data</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item button (click)="clearAllData()" detail="false">
+          <ion-icon name="trash" slot="start" color="danger"></ion-icon>
+          <ion-label color="danger">
+            <h3>Clear All Data</h3>
+            <p>Delete all habits and achievements</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>About</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item button (click)="showAbout()" detail="true">
+          <ion-icon name="information-circle" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <h3>About This App</h3>
+            <p>Version and information</p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <div style="text-align: center; margin-top: 40px; color: var(--ion-color-medium);">
+      <ion-icon name="heart" color="danger"></ion-icon>
+      <p style="margin-top: 8px; font-size: 14px;">Built with Ionic & Angular</p>
+    </div>
+  </div>
+</ion-content>

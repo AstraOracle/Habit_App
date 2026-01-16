@@ -1,0 +1,64 @@
+.week-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+
+  .day-label {
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 8px;
+    
+    &.today {
+      background: var(--ion-color-primary);
+      color: white;
+    }
+
+    .day-name {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .day-number {
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+}
+
+.habit-calendar-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+
+    .calendar-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--ion-color-light);
+
+      &.completed {
+        background: var(--ion-color-success-tint);
+      }
+
+      ion-icon {
+        font-size: 32px;
+      }
+
+      .empty-circle {
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--ion-color-medium);
+        border-radius: 50%;
+      }
+    }
+  }
+}

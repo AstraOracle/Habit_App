@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Weekly Calendar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="padding: 20px;">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>This Week's Progress</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="week-header">
+          <div 
+            *ngFor="let weekDay of weekDays" 
+            class="day-label"
+            [class.today]="isToday(weekDay.date)">
+            <div class="day-name">{{ weekDay.day }}</div>
+            <div class="day-number">{{ weekDay.date.getDate() }}</div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="habits.length === 0" class="empty-state">
+      <ion-icon name="calendar"></ion-icon>
+      <h3>No Habits to Track</h3>
+      <p>Add habits to see your weekly progress</p>
+    </div>
+
+    <div *ngIf="habits.length > 0">
+      <h2 class="page-title">Habits</h2>
+      
+      <ion-card *ngFor="let habit of habits" class="habit-calendar-card">
+        <ion-card-header>
+          <ion-card-title>{{ habit.title }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="calendar-grid">
+            <div 
+              *ngFor="let weekDay of weekDays" 
+              class="calendar-day"
+              [class.completed]="isCompletedOnDate(habit, weekDay.date)">
+              <ion-icon 
+                *ngIf="isCompletedOnDate(habit, weekDay.date)" 
+                name="checkmark-circle" 
+                color="success">
+              </ion-icon>
+              <div 
+                *ngIf="!isCompletedOnDate(habit, weekDay.date)" 
+                class="empty-circle">
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

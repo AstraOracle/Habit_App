@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Habit Tracker</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="quote-section">
+    <ion-card>
+      <ion-card-content>
+        <ion-icon name="chatbox-ellipses" color="primary"></ion-icon>
+        <p class="quote-text">{{ quote }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="habits.length === 0" class="empty-state">
+    <ion-icon name="fitness"></ion-icon>
+    <h3>No Habits Yet</h3>
+    <p>Start building better habits today!</p>
+    <ion-button routerLink="/tabs/add-habit" expand="block" style="max-width: 200px; margin-top: 20px;">
+      Add Your First Habit
+    </ion-button>
+  </div>
+
+  <div *ngIf="habits.length > 0">
+    <h2 class="page-title" style="padding: 0 16px;">Your Habits</h2>
+    
+    <ion-card *ngFor="let habit of habits" class="habit-card" (click)="goToDetail(habit.id)">
+      <ion-card-header>
+        <div style="flex: 1;">
+          <h2 class="habit-title">{{ habit.title }}</h2>
+        </div>
+        <ion-button 
+          fill="clear" 
+          color="danger" 
+          (click)="deleteHabit(habit, $event)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-button>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p class="habit-description" *ngIf="habit.description">{{ habit.description }}</p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+          <div class="streak-badge">
+            <ion-icon name="flame"></ion-icon>
+            {{ habit.streak }} day streak
+          </div>
+          
+          <ion-button 
+            *ngIf="canCompleteToday(habit)"
+            size="small" 
+            color="success"
+            (click)="completeHabit(habit); $event.stopPropagation()">
+            <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+            Complete
+          </ion-button>
+          
+          <ion-chip *ngIf="!canCompleteToday(habit)" color="success">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <ion-label>Done Today!</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

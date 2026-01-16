@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Habit Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="deleteHabit()">
+<ion-icon slot="icon-only" name="trash"></ion-icon>
+</ion-button>
+</ion-buttons>
+</ion-toolbar>
+</ion-header>
+<ion-content *ngIf="habit">
+  <div style="padding: 20px;">
+    <ion-card class="detail-header-card">
+      <ion-card-content>
+        <div class="header-content">
+          <ion-icon name="fitness" color="primary"></ion-icon>
+          <div>
+            <h1>{{ habit.title }}</h1>
+            <p *ngIf="habit.description">{{ habit.description }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Statistics</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <ion-icon name="flame" color="danger"></ion-icon>
+        <div>
+          <div class="stat-value">{{ habit.streak }}</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+      </div>
+      
+      <div class="stat-item">
+        <ion-icon name="trophy" color="warning"></ion-icon>
+        <div>
+          <div class="stat-value">{{ habit.bestStreak || 0 }}</div>
+          <div class="stat-label">Best Streak</div>
+        </div>
+      </div>
+      
+      <div class="stat-item">
+        <ion-icon name="checkmark-done" color="success"></ion-icon>
+        <div>
+          <div class="stat-value">{{ habit.totalCompletions || 0 }}</div>
+          <div class="stat-label">Total Completions</div>
+        </div>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>
+
+<ion-card *ngIf="habit.completedDates && habit.completedDates.length > 0">
+  <ion-card-header>
+    <ion-card-title>Progress Chart</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <div style="height: 250px;">
+      <canvas baseChart
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        type="line">
+      </canvas>
+    </div>
+  </ion-card-content>
+</ion-card>
+
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Recent Activity</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <div *ngIf="!habit.completedDates || habit.completedDates.length === 0" style="text-align: center; padding: 20px; color: var(--ion-color-medium);">
+      <ion-icon name="calendar" style="font-size: 48px; margin-bottom: 12px;"></ion-icon>
+      <p>No activity yet. Complete this habit to see your progress!</p>
+    </div>
+    
+    <ion-list *ngIf="habit.completedDates && habit.completedDates.length > 0">
+      <ion-item *ngFor="let date of habit.completedDates.slice(-10).reverse()">
+        <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+        <ion-label>
+          <h3>Completed</h3>
+          <p>{{ date | date: 'MMMM d, y' }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-card-content>
+</ion-card>
+  </div>
+</ion-content>

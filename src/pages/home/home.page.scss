@@ -1,0 +1,28 @@
+.quote-section {
+  padding: 16px;
+
+  ion-card {
+    margin: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-secondary) 100%);
+    
+    ion-card-content {
+      text-align: center;
+      padding: 20px;
+      
+      ion-icon {
+        font-size: 32px;
+        color: white;
+        margin-bottom: 12px;
+      }
+      
+      .quote-text {
+        color: white;
+        font-size: 16px;
+        font-style: italic;
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+}

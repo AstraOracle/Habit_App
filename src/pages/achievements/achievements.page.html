@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Achievements</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="padding: 20px;">
+    <ion-card class="stats-card">
+      <ion-card-content>
+        <div class="stats-content">
+          <ion-icon name="trophy" color="warning"></ion-icon>
+          <div>
+            <h2>{{ totalUnlocked }} / {{ achievements.length }}</h2>
+            <p>Achievements Unlocked</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <h2 class="page-title">Your Achievements</h2>
+
+    <ion-card 
+      *ngFor="let achievement of achievements" 
+      [class.unlocked]="achievement.unlocked"
+      [class.locked]="!achievement.unlocked"
+      class="achievement-card">
+      <ion-card-header>
+        <ion-icon 
+          [name]="achievement.icon" 
+          [color]="achievement.unlocked ? 'success' : 'medium'">
+        </ion-icon>
+        <div class="achievement-info">
+          <h3>{{ achievement.title }}</h3>
+          <p>{{ achievement.description }}</p>
+        </div>
+        <ion-icon 
+          *ngIf="achievement.unlocked" 
+          name="checkmark-circle" 
+          color="success"
+          style="font-size: 24px;">
+        </ion-icon>
+        <ion-icon 
+          *ngIf="!achievement.unlocked" 
+          name="lock-closed" 
+          color="medium"
+          style="font-size: 24px;">
+        </ion-icon>
+      </ion-card-header>
+    </ion-card>
+
+    <div *ngIf="achievements.length === 0" class="empty-state">
+      <ion-icon name="trophy"></ion-icon>
+      <h3>No Achievements Yet</h3>
+      <p>Complete habits to unlock achievements!</p>
+    </div>
+  </div>
+</ion-content>
